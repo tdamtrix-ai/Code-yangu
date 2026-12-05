@@ -13,7 +13,8 @@ body{background:#f2f2f2;padding-bottom:30px}
 .freebox{background:#00c853;color:#fff;text-align:center;padding:16px 12px;margin:12px 12px 0;border-radius:14px;font-weight:900;font-size:17px;line-height:1.4}
 .freebox2{background:#0288d1;color:#fff;text-align:center;padding:16px 12px;margin:10px 12px 0;border-radius:14px;font-weight:900;font-size:17px;line-height:1.4}
 .freebox small,.freebox2 small{display:block;font-size:13px;font-weight:700;margin-top:4px}
-.free-btn{background:#000;color:#fff;border:none;width:calc(100% - 24px);margin:16px 12px 0;padding:18px;border-radius:30px;font-size:18px;font-weight:900;cursor:pointer;line-height:1.4}
+.tudri{background:#000;color:#fff;text-align:center;margin:16px 12px 0;padding:18px 12px;border-radius:30px;font-weight:900;font-size:19px;line-height:1.4}
+.tudri span{font-size:26px;display:block}
 .section{padding:18px 12px 0}
 .section h2{font-size:20px;margin-bottom:12px}
 .blue{color:#0288d1}.orange{color:#f57c00}.purple{color:#8e24aa}
@@ -31,14 +32,10 @@ body{background:#f2f2f2;padding-bottom:30px}
 </style>
 </head>
 <body>
-
 <div class="header"><h1>SINDO WiFi</h1><p>Fast, Affordable & Reliable</p></div>
-
 <div class="freebox">FREE 24 HOURS<small>WELCOME - FIRST DAY ONLY - MARA MOJA TU</small></div>
 <div class="freebox2">FREE 15 MINUTES DAILY<small>KILA SIKU - BEFORE ULIPE - HAKUNA SIKU INAKOSA</small></div>
-
-<button class="free-btn" onclick="document.getElementById('phoneNum').focus()">CONNECT TO SINDO WiFi - FREE</button>
-
+<div class="tudri"><span>🛜 🛜 🛜</span>Tudri gi Mbui Maber kendo Maler<span>🛜 🛜 🛜</span></div>
 <div class="section"><h2 class="blue">⏱️ HOURLY SERVICE</h2>
 <div class="card blue-b"><div><b>1 Hour</b><span>Unlimited 1 Hr</span></div><div><div class="price">KSh 10</div><button class="buy buy-blue" onclick="selectPkg('1 Hour','10')">BUY</button></div></div>
 <div class="card blue-b"><div><b>2 Hours</b><span>Unlimited 2 Hrs</span></div><div><div class="price">KSh 20</div><button class="buy buy-blue" onclick="selectPkg('2 Hours','20')">BUY</button></div></div>
@@ -46,31 +43,26 @@ body{background:#f2f2f2;padding-bottom:30px}
 <div class="card blue-b"><div><b>9 Hours</b><span>Unlimited 9 Hrs</span></div><div><div class="price">KSh 35</div><button class="buy buy-blue" onclick="selectPkg('9 Hours','35')">BUY</button></div></div>
 <div class="card blue-b"><div><b>12 Hours</b><span>Unlimited 12 Hrs</span></div><div><div class="price">KSh 40</div><button class="buy buy-blue" onclick="selectPkg('12 Hours','40')">BUY</button></div></div>
 </div>
-
 <div class="section"><h2 class="orange">📅 DAILY SERVICE</h2>
 <div class="card orange-b"><div><b>1 Day</b><span>Unlimited 24 Hrs</span></div><div><div class="price">KSh 45</div><button class="buy buy-orange" onclick="selectPkg('1 Day','45')">BUY</button></div></div>
 <div class="card orange-b"><div><b>2 Days</b><span>Unlimited 2 Days</span></div><div><div class="price">KSh 95</div><button class="buy buy-orange" onclick="selectPkg('2 Days','95')">BUY</button></div></div>
 <div class="card orange-b"><div><b>3 Days</b><span>Unlimited 3 Days</span></div><div><div class="price">KSh 145</div><button class="buy buy-orange" onclick="selectPkg('3 Days','145')">BUY</button></div></div>
 <div class="card orange-b"><div><b>7 Days</b><span>Unlimited 7 Days</span></div><div><div class="price">KSh 299</div><button class="buy buy-orange" onclick="selectPkg('7 Days','299')">BUY</button></div></div>
 </div>
-
 <div class="section"><h2 class="purple">🗓️ MONTHLY SERVICE</h2>
 <div class="card purple-b"><div><b>1 Month</b><span>Unlimited 30 Days - 1 User</span></div><div><div class="price">KSh 699</div><button class="buy buy-purple" onclick="selectPkg('1 Month','699')">BUY</button></div></div>
 <div class="card purple-b"><div><b>3 Users</b><span>Unlimited - 3 Phones</span></div><div><div class="price">KSh 1500</div><button class="buy buy-purple" onclick="selectPkg('3 Users','1500')">BUY</button></div></div>
 </div>
-
 <div class="loginbox">
 <h2 id="loginTitle">🔓 Ingia SINDO WiFi</h2>
-<p style="font-size:14px;color:#666;margin-top:6px" id="loginSub">Chagua package juu, alafu weka namba yako hapa chini</p>
+<p style="font-size:14px;color:#666;margin-top:6px">Chagua package juu, alafu weka namba yako hapa chini</p>
 <p id="selectedPkg" style="font-weight:900;color:#0288d1;margin-top:10px"></p>
 <input id="phoneNum" type="tel" placeholder="Weka Namba ya Simu - 07XX XXX XXX" maxlength="10">
 <button id="connectBtn" onclick="doLogin()">CONNECT</button>
 <p id="loginMsg" style="margin-top:12px;font-weight:900;color:#00c853;line-height:1.5"></p>
 </div>
-
 <a class="wa" href="https://wa.me/254794147629">WhatsApp Us - 0794147629</a>
 <a class="call" href="tel:0794147629">Call Us - 0794147629</a>
-
 <script>
 let currentPkg = "";
 let currentAmt = "";
@@ -97,6 +89,5 @@ function doLogin(){
   }, 2500);
 }
 </script>
-
 </body>
 </html>
