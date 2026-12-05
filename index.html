@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SINDO WiFi</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f2f2;padding-bottom:30px}
+.header{background:#000;color:#fff;text-align:center;padding:28px 12px}
+.header h1{font-size:36px;letter-spacing:2px}
+.header p{font-size:17px;margin-top:8px}
+.freebox{background:#00c853;color:#fff;text-align:center;padding:16px 12px;margin:12px 12px 0;border-radius:14px;font-weight:900;font-size:17px;line-height:1.4}
+.freebox2{background:#0288d1;color:#fff;text-align:center;padding:16px 12px;margin:10px 12px 0;border-radius:14px;font-weight:900;font-size:17px;line-height:1.4}
+.freebox small,.freebox2 small{display:block;font-size:13px;font-weight:700;margin-top:4px}
+.free-btn{background:#000;color:#fff;border:none;width:calc(100% - 24px);margin:16px 12px 0;padding:18px;border-radius:30px;font-size:18px;font-weight:900;cursor:pointer;line-height:1.4}
+.section{padding:18px 12px 0}
+.section h2{font-size:20px;margin-bottom:12px}
+.blue{color:#0288d1}.orange{color:#f57c00}.purple{color:#8e24aa}
+.card{background:#fff;border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.07)}
+.card.blue-b{border-left:6px solid #03a9f4}.card.orange-b{border-left:6px solid #ff9800}.card.purple-b{border-left:6px solid #ab47bc}
+.card b{font-size:18px}.card span{color:#333;font-size:15px;display:block;margin-top:4px}
+.price{font-size:20px;font-weight:900;text-align:right}
+.buy{color:#fff;border:none;padding:9px 22px;border-radius:10px;font-weight:900;margin-top:6px;cursor:pointer;font-size:15px}
+.buy-blue{background:#03a9f4}.buy-orange{background:#ff9800}.buy-purple{background:#ab47bc}
+.login{background:#fff;margin:16px 12px 0;padding:22px;border-radius:16px;text-align:center}
+.login input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin-top:12px;font-size:15px}
+.login button{width:100%;padding:14px;background:#000;color:#fff;border:none;border-radius:12px;font-weight:900;margin-top:14px;font-size:16px}
+.wa{display:block;background:#25d366;color:#fff;text-align:center;padding:16px;border-radius:14px;font-weight:900;text-decoration:none;margin:16px 12px 0;font-size:17px}
+.call{display:block;background:#000;color:#fff;text-align:center;padding:16px;border-radius:14px;font-weight:900;text-decoration:none;margin:10px 12px 0;font-size:17px}
+.voucher{background:#fff;margin:16px 12px 0;padding:18px;border-radius:16px;text-align:center}
+.voucher input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;text-align:center;font-size:16px;text-transform:uppercase;margin-top:10px}
+.voucher button{width:100%;padding:13px;background:#000;color:#fff;border:none;border-radius:10px;font-weight:900;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="header"><h1>SINDO WiFi</h1><p>Fast, Affordable & Reliable</p></div>
+
+<div class="freebox">FREE 24 HOURS<small>WELCOME - FIRST DAY ONLY - MARA MOJA TU</small></div>
+<div class="freebox2">FREE 15 MINUTES DAILY<small>KILA SIKU - BEFORE ULIPe - HAKUNA SIKU INAKOSA</small></div>
+
+<button class="free-btn" onclick="document.getElementById('voucher').focus()">CONNECT TO SINDO WiFi - FREE</button>
+
+<div class="section"><h2 class="blue">⏱️ HOURLY SERVICE</h2>
+<div class="card blue-b"><div><b>1 Hour</b><span>Unlimited 1 Hr</span></div><div><div class="price">KSh 10</div><button class="buy buy-blue">BUY</button></div></div>
+<div class="card blue-b"><div><b>2 Hours</b><span>Unlimited 2 Hrs</span></div><div><div class="price">KSh 20</div><button class="buy buy-blue">BUY</button></div></div>
+<div class="card blue-b"><div><b>3 Hours</b><span>Unlimited 3 Hrs</span></div><div><div class="price">KSh 25</div><button class="buy buy-blue">BUY</button></div></div>
+<div class="card blue-b"><div><b>9 Hours</b><span>Unlimited 9 Hrs</span></div><div><div class="price">KSh 35</div><button class="buy buy-blue">BUY</button></div></div>
+<div class="card blue-b"><div><b>12 Hours</b><span>Unlimited 12 Hrs</span></div><div><div class="price">KSh 40</div><button class="buy buy-blue">BUY</button></div></div>
+</div>
+
+<div class="section"><h2 class="orange">📅 DAILY SERVICE</h2>
+<div class="card orange-b"><div><b>1 Day</b><span>Unlimited 24 Hrs</span></div><div><div class="price">KSh 45</div><button class="buy buy-orange">BUY</button></div></div>
+<div class="card orange-b"><div><b>2 Days</b><span>Unlimited 2 Days</span></div><div><div class="price">KSh 95</div><button class="buy buy-orange">BUY</button></div></div>
+<div class="card orange-b"><div><b>3 Days</b><span>Unlimited 3 Days</span></div><div><div class="price">KSh 145</div><button class="buy buy-orange">BUY</button></div></div>
+<div class="card orange-b"><div><b>7 Days</b><span>Unlimited 7 Days</span></div><div><div class="price">KSh 299</div><button class="buy buy-orange">BUY</button></div></div>
+</div>
+
+<div class="section"><h2 class="purple">🗓️ MONTHLY SERVICE</h2>
+<div class="card purple-b"><div><b>1 Month</b><span>Unlimited 30 Days - 1 User</span></div><div><div class="price">KSh 699</div><button class="buy buy-purple">BUY</button></div></div>
+<div class="card purple-b"><div><b>3 Users</b><span>Unlimited - 3 Phones</span></div><div><div class="price">KSh 1500</div><button class="buy buy-purple">BUY</button></div></div>
+</div>
+
+<div class="voucher">
+<h2>Una Voucher Tayari?</h2>
+<p style="font-size:13px;color:#666;margin-top:6px">Weka code uliyotumiwa baada ya kulipa</p>
+<input id="voucher" type="text" placeholder="MFANO: A1B2-C3D4">
+<button>CONNECT</button>
+</div>
+
+<div class="login">
+<h2>Sign In / Register (Optional)</h2>
+<p style="color:#666;font-size:14px;margin-top:8px">Si lazima. Ukitaka kujiekea account, weka hapa kando.</p>
+<input type="text" placeholder="Namba ya Simu">
+<input type="password" placeholder="Password">
+<button>SIGN IN / REGISTER</button>
+</div>
+
+<a class="wa" href="https://wa.me/254180653168">WhatsApp Us - +254 180 653168</a>
+<a class="call" href="tel:0794147629">Call Us - 0794147629</a>
+
+</body>
+</html>
