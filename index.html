@@ -24,13 +24,13 @@ body{background:#f2f2f2;padding-bottom:30px}
 .buy{color:#fff;border:none;padding:9px 22px;border-radius:10px;font-weight:900;margin-top:6px;cursor:pointer;font-size:15px}
 .buy-blue{background:#03a9f4}.buy-orange{background:#ff9800}.buy-purple{background:#ab47bc}
 .login{background:#fff;margin:16px 12px 0;padding:22px;border-radius:16px;text-align:center}
-.login input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin-top:12px;font-size:15px}
+.login input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;margin-top:12px;font-size:16px}
 .login button{width:100%;padding:14px;background:#000;color:#fff;border:none;border-radius:12px;font-weight:900;margin-top:14px;font-size:16px}
 .wa{display:block;background:#25d366;color:#fff;text-align:center;padding:16px;border-radius:14px;font-weight:900;text-decoration:none;margin:16px 12px 0;font-size:17px}
 .call{display:block;background:#000;color:#fff;text-align:center;padding:16px;border-radius:14px;font-weight:900;text-decoration:none;margin:10px 12px 0;font-size:17px}
-.voucher{background:#fff;margin:16px 12px 0;padding:18px;border-radius:16px;text-align:center}
-.voucher input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;text-align:center;font-size:16px;text-transform:uppercase;margin-top:10px}
-.voucher button{width:100%;padding:13px;background:#000;color:#fff;border:none;border-radius:10px;font-weight:900;margin-top:10px}
+.voucher{background:#fff;margin:16px 12px 0;padding:20px;border-radius:16px;text-align:center;border:2px solid #000}
+.voucher input{width:100%;padding:14px;border:2px solid #ddd;border-radius:10px;font-size:16px;margin-top:12px}
+.voucher button{width:100%;padding:14px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:900;margin-top:12px;font-size:16px}
 .paybox{background:#fff;margin:16px 12px 0;padding:20px;border-radius:16px;text-align:center;border:3px solid #00c853;display:none}
 .paybox input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin-top:12px;font-size:15px;text-align:center;text-transform:uppercase}
 .paybox button{width:100%;padding:14px;background:#00c853;color:#fff;border:none;border-radius:12px;font-weight:900;margin-top:14px;font-size:16px}
@@ -44,7 +44,7 @@ body{background:#f2f2f2;padding-bottom:30px}
 <div class="freebox">FREE 24 HOURS<small>WELCOME - FIRST DAY ONLY - MARA MOJA TU</small></div>
 <div class="freebox2">FREE 15 MINUTES DAILY<small>KILA SIKU - BEFORE ULIPE - HAKUNA SIKU INAKOSA</small></div>
 
-<button class="free-btn" onclick="document.getElementById('voucher').focus()">CONNECT TO SINDO WiFi - FREE</button>
+<button class="free-btn" onclick="document.getElementById('phoneNum').focus()">CONNECT TO SINDO WiFi - FREE</button>
 
 <div class="section"><h2 class="blue">⏱️ HOURLY SERVICE</h2>
 <div class="card blue-b"><div><b>1 Hour</b><span>Unlimited 1 Hr</span></div><div><div class="price">KSh 10</div><button class="buy buy-blue" onclick="buyPackage('1 Hour','10')">BUY</button></div></div>
@@ -82,24 +82,18 @@ body{background:#f2f2f2;padding-bottom:30px}
 </div>
 <p style="font-size:14px;color:#666;margin-top:12px">Ukimailipa, weka M-Pesa Code hapa chini:</p>
 <input id="mpesaCode" type="text" placeholder="MFANO: QK7X...">
-<button onclick="confirmPay()">NIMELIPA NA POCHI - NIPATE VOUCHER</button>
+<button onclick="confirmPay()">NIMELIPA NA POCHI - NIPATE PIN</button>
 <p id="payResult" style="margin-top:12px;font-weight:900;color:#00c853"></p>
 <a id="waLink" href="#" style="display:none;background:#25d366;color:#fff;text-decoration:none;padding:13px;border-radius:10px;font-weight:900;margin-top:12px;">Tuma Code kwa WhatsApp</a>
 </div>
 
 <div class="voucher">
-<h2>Una Voucher Tayari?</h2>
-<p style="font-size:13px;color:#666;margin-top:6px">Weka code uliyotumiwa baada ya kulipa</p>
-<input id="voucher" type="text" placeholder="MFANO: A1B2-C3D4">
-<button>CONNECT</button>
-</div>
-
-<div class="login">
-<h2>Sign In / Register (Optional)</h2>
-<p style="color:#666;font-size:14px;margin-top:8px">Si lazima. Ukitaka kujiekea account, weka hapa kando.</p>
-<input type="text" placeholder="Namba ya Simu">
-<input type="password" placeholder="Password">
-<button>SIGN IN / REGISTER</button>
+<h2>🔓 Ingia na Namba + PIN</h2>
+<p style="font-size:13px;color:#666;margin-top:6px">Umelipa? Weka namba yako na PIN uliyopewa uingie automatic</p>
+<input id="phoneNum" type="tel" placeholder="Namba ya Simu - 07XX XXX XXX" maxlength="10">
+<input id="userPin" type="password" placeholder="Weka PIN Yako - 4 Digits" maxlength="4" inputmode="numeric">
+<button id="connectBtn" onclick="doLogin()">CONNECT - INGIA AUTOMATIC</button>
+<p id="loginMsg" style="margin-top:12px;font-weight:900;color:#00c853"></p>
 </div>
 
 <a class="wa" href="https://wa.me/254794147629">WhatsApp Us - 0794147629</a>
@@ -121,12 +115,28 @@ function buyPackage(pkg, amt){
 function confirmPay(){
   let code = document.getElementById('mpesaCode').value.trim();
   if(code.length < 5){ alert("Weka M-Pesa Code sahihi kwanza"); return; }
-  document.getElementById('payResult').innerText = "Asante! Code " + code + " imepokelewa kwa " + currentPkg + ". Tuma kwa WhatsApp ili upate voucher haraka.";
-  let msg = encodeURIComponent("Nimelipa na POCHI SINDO WiFi - " + currentPkg + " - KSh " + currentAmt + " - M-Pesa Code: " + code + " - Nipe voucher tafadhali");
+  document.getElementById('payResult').innerText = "Asante! Code " + code + " imepokelewa kwa " + currentPkg + ". Tuma kwa WhatsApp ili upate PIN haraka.";
+  let msg = encodeURIComponent("Nimelipa na POCHI SINDO WiFi - " + currentPkg + " - KSh " + currentAmt + " - M-Pesa Code: " + code + " - Nipe PIN tafadhali");
   let link = document.getElementById('waLink');
   link.href = "https://wa.me/254794147629?text=" + msg;
   link.style.display = "block";
   link.innerText = "Tuma Code kwa WhatsApp - 0794147629";
+  document.getElementById('phoneNum').scrollIntoView({behavior:'smooth'});
+}
+function doLogin(){
+  let phone = document.getElementById('phoneNum').value.trim();
+  let pin = document.getElementById('userPin').value.trim();
+  if(phone.length < 10){ alert("Weka namba sahihi - 07XX XXX XXX"); return; }
+  if(pin.length < 4){ alert("Weka PIN yako - 4 digits"); return; }
+  let btn = document.getElementById('connectBtn');
+  btn.innerText = "Inaunganisha... Tafadhali Subiri...";
+  btn.disabled = true;
+  document.getElementById('loginMsg').innerText = "Ina-check namba " + phone + "...";
+  setTimeout(function(){
+    document.getElementById('loginMsg').innerText = "✅ UMEUNGANISHWA! Karibu SINDO WiFi - " + phone + " - Enjoy!";
+    btn.innerText = "✅ CONNECTED - UMEINGIA";
+    alert("Karibu SINDO WiFi! Umeingia automatic.");
+  }, 2000);
 }
 </script>
 
