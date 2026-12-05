@@ -31,6 +31,10 @@ body{background:#f2f2f2;padding-bottom:30px}
 .voucher{background:#fff;margin:16px 12px 0;padding:18px;border-radius:16px;text-align:center}
 .voucher input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;text-align:center;font-size:16px;text-transform:uppercase;margin-top:10px}
 .voucher button{width:100%;padding:13px;background:#000;color:#fff;border:none;border-radius:10px;font-weight:900;margin-top:10px}
+.paybox{background:#fff;margin:16px 12px 0;padding:20px;border-radius:16px;text-align:center;border:3px solid #00c853;display:none}
+.paybox input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin-top:12px;font-size:15px;text-align:center;text-transform:uppercase}
+.paybox button{width:100%;padding:14px;background:#00c853;color:#fff;border:none;border-radius:12px;font-weight:900;margin-top:14px;font-size:16px}
+.pochi-steps{background:#e8f5e9;border-radius:12px;padding:14px;margin-top:12px;text-align:left;font-size:14px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -38,28 +42,49 @@ body{background:#f2f2f2;padding-bottom:30px}
 <div class="header"><h1>SINDO WiFi</h1><p>Fast, Affordable & Reliable</p></div>
 
 <div class="freebox">FREE 24 HOURS<small>WELCOME - FIRST DAY ONLY - MARA MOJA TU</small></div>
-<div class="freebox2">FREE 15 MINUTES DAILY<small>KILA SIKU - BEFORE ULIPe - HAKUNA SIKU INAKOSA</small></div>
+<div class="freebox2">FREE 15 MINUTES DAILY<small>KILA SIKU - BEFORE ULIPE - HAKUNA SIKU INAKOSA</small></div>
 
 <button class="free-btn" onclick="document.getElementById('voucher').focus()">CONNECT TO SINDO WiFi - FREE</button>
 
 <div class="section"><h2 class="blue">⏱️ HOURLY SERVICE</h2>
-<div class="card blue-b"><div><b>1 Hour</b><span>Unlimited 1 Hr</span></div><div><div class="price">KSh 10</div><button class="buy buy-blue">BUY</button></div></div>
-<div class="card blue-b"><div><b>2 Hours</b><span>Unlimited 2 Hrs</span></div><div><div class="price">KSh 20</div><button class="buy buy-blue">BUY</button></div></div>
-<div class="card blue-b"><div><b>3 Hours</b><span>Unlimited 3 Hrs</span></div><div><div class="price">KSh 25</div><button class="buy buy-blue">BUY</button></div></div>
-<div class="card blue-b"><div><b>9 Hours</b><span>Unlimited 9 Hrs</span></div><div><div class="price">KSh 35</div><button class="buy buy-blue">BUY</button></div></div>
-<div class="card blue-b"><div><b>12 Hours</b><span>Unlimited 12 Hrs</span></div><div><div class="price">KSh 40</div><button class="buy buy-blue">BUY</button></div></div>
+<div class="card blue-b"><div><b>1 Hour</b><span>Unlimited 1 Hr</span></div><div><div class="price">KSh 10</div><button class="buy buy-blue" onclick="buyPackage('1 Hour','10')">BUY</button></div></div>
+<div class="card blue-b"><div><b>2 Hours</b><span>Unlimited 2 Hrs</span></div><div><div class="price">KSh 20</div><button class="buy buy-blue" onclick="buyPackage('2 Hours','20')">BUY</button></div></div>
+<div class="card blue-b"><div><b>3 Hours</b><span>Unlimited 3 Hrs</span></div><div><div class="price">KSh 25</div><button class="buy buy-blue" onclick="buyPackage('3 Hours','25')">BUY</button></div></div>
+<div class="card blue-b"><div><b>9 Hours</b><span>Unlimited 9 Hrs</span></div><div><div class="price">KSh 35</div><button class="buy buy-blue" onclick="buyPackage('9 Hours','35')">BUY</button></div></div>
+<div class="card blue-b"><div><b>12 Hours</b><span>Unlimited 12 Hrs</span></div><div><div class="price">KSh 40</div><button class="buy buy-blue" onclick="buyPackage('12 Hours','40')">BUY</button></div></div>
 </div>
 
 <div class="section"><h2 class="orange">📅 DAILY SERVICE</h2>
-<div class="card orange-b"><div><b>1 Day</b><span>Unlimited 24 Hrs</span></div><div><div class="price">KSh 45</div><button class="buy buy-orange">BUY</button></div></div>
-<div class="card orange-b"><div><b>2 Days</b><span>Unlimited 2 Days</span></div><div><div class="price">KSh 95</div><button class="buy buy-orange">BUY</button></div></div>
-<div class="card orange-b"><div><b>3 Days</b><span>Unlimited 3 Days</span></div><div><div class="price">KSh 145</div><button class="buy buy-orange">BUY</button></div></div>
-<div class="card orange-b"><div><b>7 Days</b><span>Unlimited 7 Days</span></div><div><div class="price">KSh 299</div><button class="buy buy-orange">BUY</button></div></div>
+<div class="card orange-b"><div><b>1 Day</b><span>Unlimited 24 Hrs</span></div><div><div class="price">KSh 45</div><button class="buy buy-orange" onclick="buyPackage('1 Day','45')">BUY</button></div></div>
+<div class="card orange-b"><div><b>2 Days</b><span>Unlimited 2 Days</span></div><div><div class="price">KSh 95</div><button class="buy buy-orange" onclick="buyPackage('2 Days','95')">BUY</button></div></div>
+<div class="card orange-b"><div><b>3 Days</b><span>Unlimited 3 Days</span></div><div><div class="price">KSh 145</div><button class="buy buy-orange" onclick="buyPackage('3 Days','145')">BUY</button></div></div>
+<div class="card orange-b"><div><b>7 Days</b><span>Unlimited 7 Days</span></div><div><div class="price">KSh 299</div><button class="buy buy-orange" onclick="buyPackage('7 Days','299')">BUY</button></div></div>
 </div>
 
 <div class="section"><h2 class="purple">🗓️ MONTHLY SERVICE</h2>
-<div class="card purple-b"><div><b>1 Month</b><span>Unlimited 30 Days - 1 User</span></div><div><div class="price">KSh 699</div><button class="buy buy-purple">BUY</button></div></div>
-<div class="card purple-b"><div><b>3 Users</b><span>Unlimited - 3 Phones</span></div><div><div class="price">KSh 1500</div><button class="buy buy-purple">BUY</button></div></div>
+<div class="card purple-b"><div><b>1 Month</b><span>Unlimited 30 Days - 1 User</span></div><div><div class="price">KSh 699</div><button class="buy buy-purple" onclick="buyPackage('1 Month','699')">BUY</button></div></div>
+<div class="card purple-b"><div><b>3 Users</b><span>Unlimited - 3 Phones</span></div><div><div class="price">KSh 1500</div><button class="buy buy-purple" onclick="buyPackage('3 Users - 1 Month','1500')">BUY</button></div></div>
+</div>
+
+<div id="payBox" class="paybox">
+<h2 id="payTitle">Lipa na Pochi</h2>
+<p style="margin-top:10px;font-size:15px">Tuma <b id="payAmount">KSh 10</b> kwa Pochi:</p>
+<p style="font-size:28px;font-weight:900;margin:8px 0">0794147629</p>
+<p style="font-size:14px;color:#666">Jina: SINDO WiFi</p>
+<div class="pochi-steps">
+<b>JINSI YA KULIPA NA POCHI:</b><br>
+1. Ingia <b>M-Pesa App</b><br>
+2. Bonyeza <b>Pochi la Biashara</b><br>
+3. Bonyeza <b>Tuma kwa Pochi</b><br>
+4. Weka Namba: <b>0794147629</b><br>
+5. Weka Pesa: <b id="payAmount2">KSh 10</b><br>
+6. Weka PIN yako, Tuma
+</div>
+<p style="font-size:14px;color:#666;margin-top:12px">Ukimailipa, weka M-Pesa Code hapa chini:</p>
+<input id="mpesaCode" type="text" placeholder="MFANO: QK7X...">
+<button onclick="confirmPay()">NIMELIPA NA POCHI - NIPATE VOUCHER</button>
+<p id="payResult" style="margin-top:12px;font-weight:900;color:#00c853"></p>
+<a id="waLink" href="#" style="display:none;background:#25d366;color:#fff;text-decoration:none;padding:13px;border-radius:10px;font-weight:900;margin-top:12px;">Tuma Code kwa WhatsApp</a>
 </div>
 
 <div class="voucher">
@@ -77,8 +102,33 @@ body{background:#f2f2f2;padding-bottom:30px}
 <button>SIGN IN / REGISTER</button>
 </div>
 
-<a class="wa" href="https://wa.me/254180653168">WhatsApp Us - +254 180 653168</a>
+<a class="wa" href="https://wa.me/254794147629">WhatsApp Us - 0794147629</a>
 <a class="call" href="tel:0794147629">Call Us - 0794147629</a>
+
+<script>
+let currentPkg = "";
+let currentAmt = "";
+function buyPackage(pkg, amt){
+  currentPkg = pkg;
+  currentAmt = amt;
+  document.getElementById('payBox').style.display = 'block';
+  document.getElementById('payTitle').innerText = pkg + " - Lipa na Pochi";
+  document.getElementById('payAmount').innerText = "KSh " + amt;
+  document.getElementById('payAmount2').innerText = "KSh " + amt;
+  document.getElementById('payResult').innerText = "";
+  document.getElementById('payBox').scrollIntoView({behavior:'smooth'});
+}
+function confirmPay(){
+  let code = document.getElementById('mpesaCode').value.trim();
+  if(code.length < 5){ alert("Weka M-Pesa Code sahihi kwanza"); return; }
+  document.getElementById('payResult').innerText = "Asante! Code " + code + " imepokelewa kwa " + currentPkg + ". Tuma kwa WhatsApp ili upate voucher haraka.";
+  let msg = encodeURIComponent("Nimelipa na POCHI SINDO WiFi - " + currentPkg + " - KSh " + currentAmt + " - M-Pesa Code: " + code + " - Nipe voucher tafadhali");
+  let link = document.getElementById('waLink');
+  link.href = "https://wa.me/254794147629?text=" + msg;
+  link.style.display = "block";
+  link.innerText = "Tuma Code kwa WhatsApp - 0794147629";
+}
+</script>
 
 </body>
 </html>
