@@ -29,8 +29,11 @@ body{background:#f2f2f2;padding-bottom:30px}
 .loginbox{background:#fff;margin:16px 12px 0;padding:22px;border-radius:16px;text-align:center;border:2px solid #000}
 .loginbox input{width:100%;padding:15px;border:2px solid #ddd;border-radius:12px;margin-top:14px;font-size:17px;text-align:center}
 .loginbox button{width:100%;padding:15px;background:#00c853;color:#fff;border:none;border-radius:12px;font-weight:900;margin-top:14px;font-size:17px}
-.pinbox{display:none;background:#fff3cd;border:2px dashed #ff9800;border-radius:12px;padding:16px;margin-top:14px}
+.pinbox{background:#fff3cd;border:2px dashed #ff9800;border-radius:12px;padding:16px;margin-top:14px}
 .pinbox b{font-size:28px;letter-spacing:5px;color:#000}
+.steps{background:#000;color:#fff;margin:16px 12px 0;padding:18px;border-radius:16px}
+.steps h3{font-size:18px;margin-bottom:10px;text-align:center}
+.steps p{font-size:16px;font-weight:700;line-height:1.9}
 </style>
 </head>
 <body>
@@ -55,32 +58,33 @@ body{background:#f2f2f2;padding-bottom:30px}
 <div class="card purple-b"><div><b>1 Month</b><span>Unlimited 30 Days - 1 User</span></div><div><div class="price">KSh 699</div><button class="buy buy-purple" onclick="selectPkg('1 Month','699')">BUY</button></div></div>
 <div class="card purple-b"><div><b>3 Users</b><span>Unlimited - 3 Phones</span></div><div><div class="price">KSh 1500</div><button class="buy buy-purple" onclick="selectPkg('3 Users','1500')">BUY</button></div></div>
 </div>
+<div class="steps">
+<h3>Hivi sasa:</h3>
+<p>1. Weka number<br>2. Bonyeza CONNECT<br>3. PIN inakuja kwa screen<br>4. Unaingia DIRECT - huandiki PIN</p>
+</div>
 <div class="loginbox">
-<h2 id="loginTitle">🔓 Ingia SINDO WiFi</h2>
+<h2 id="loginTitle">🔓 Donj embui mar Sindo</h2>
 <p style="font-size:14px;color:#666;margin-top:6px">Chagua package juu, alafu weka namba yako hapa chini</p>
 <p id="selectedPkg" style="font-weight:900;color:#0288d1;margin-top:10px"></p>
 <input id="phoneNum" type="tel" placeholder="Weka Namba ya Simu - 07XX XXX XXX" maxlength="10">
-<button id="connectBtn" onclick="doLogin()">CONNECT</button>
-<div id="pinArea" class="pinbox">
-<p style="font-size:15px;font-weight:900">PIN YAKO IMEKUJA AUTOMATIC:</p>
+<div class="pinbox">
+<p style="font-size:15px;font-weight:900">PIN YAKO:</p>
 <b id="showPin">----</b>
-<p style="font-size:13px;margin-top:6px">Bonyeza PIN hapa chini, inaingia yenyewe</p>
+<p style="font-size:13px;margin-top:6px">PIN inakuja kwa screen yako, unaingia direct</p>
 </div>
-<input id="pinInput" type="tel" placeholder="PIN Yako" maxlength="4" style="display:none" readonly>
-<button id="enterPinBtn" onclick="checkPin()" style="display:none;background:#0288d1">PIN - BONYEZA HAPA</button>
+<button id="connectBtn" onclick="doLogin()">CONNECT</button>
 <p id="loginMsg" style="margin-top:12px;font-weight:900;color:#00c853;line-height:1.5"></p>
 </div>
-<a class="wa" href="https://wa.me/254794147629">WhatsApp Us - 0794147629</a>
+<a class="wa" href="https://wa.me/254180653168">WhatsApp Us - 0180 653168</a>
 <a class="call" href="tel:0794147629">Call Us - 0794147629</a>
 <script>
 let currentPkg = "";
 let currentAmt = "";
-let generatedPin = "";
 function selectPkg(pkg, amt){
   currentPkg = pkg;
   currentAmt = amt;
-  document.getElementById('selectedPkg').innerText = "Umechagua: " + pkg + " - KSh " + amt + " - Lipa na Pochi 0794147629";
-  document.getElementById('loginTitle').innerText = "🔓 Ingia - " + pkg;
+  document.getElementById('selectedPkg').innerText = "Umechagua: " + pkg + " - KSh " + amt + " - Lipa na Pochi la biashara 0794147629";
+  document.getElementById('loginTitle').innerText = "🔓 Donj embui mar Sindo - " + pkg;
   document.getElementById('phoneNum').scrollIntoView({behavior:'smooth'});
   document.getElementById('phoneNum').focus();
 }
@@ -88,20 +92,14 @@ function doLogin(){
   let phone = document.getElementById('phoneNum').value.trim();
   if(phone.length < 10){ alert("Weka namba sahihi - 07XX XXX XXX"); return; }
   if(!currentPkg){ alert("Chagua package kwanza juu - mfano 1 Hour"); return; }
-  generatedPin = Math.floor(1000 + Math.random()*9000).toString();
-  document.getElementById('showPin').innerText = generatedPin;
-  document.getElementById('pinArea').style.display = "block";
-  document.getElementById('pinInput').style.display = "block";
-  document.getElementById('pinInput').value = generatedPin;
-  document.getElementById('enterPinBtn').style.display = "block";
-  document.getElementById('loginMsg').innerText = "PIN imekuja automatic! Bonyeza PIN hapa chini.";
-  document.getElementById('connectBtn').innerText = "PIN IMEKUJA - BONYEZA PIN CHINI";
-  setTimeout(function(){ checkPin(); }, 1500);
-}
-function checkPin(){
-  document.getElementById('loginMsg').innerText = "✅ UMEUNGANISHWA! Karibu SINDO WiFi - " + currentPkg;
-  document.getElementById('enterPinBtn').innerText = "✅ CONNECTED - UMEINGIA";
-  alert("Umeingia SINDO WiFi! PIN imeingia automatic!");
+  let pin = Math.floor(1000 + Math.random()*9000).toString();
+  document.getElementById('showPin').innerText = pin;
+  document.getElementById('loginMsg').innerText = "PIN imekuja: " + pin + " - Unaingia direct...";
+  document.getElementById('connectBtn').innerText = "PIN IMEKUJA - UNAINGIA DIRECT...";
+  setTimeout(function(){
+    document.getElementById('loginMsg').innerText = "✅ UMEUNGANISHWA! Karibu SINDO WiFi - " + currentPkg;
+    document.getElementById('connectBtn').innerText = "✅ CONNECTED - UMEINGIA";
+  }, 1200);
 }
 </script>
 </body>
