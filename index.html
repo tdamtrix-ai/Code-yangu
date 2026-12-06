@@ -29,11 +29,19 @@ body{background:#f2f2f2;padding-bottom:30px}
 .loginbox{background:#fff;margin:16px 12px 0;padding:22px;border-radius:16px;text-align:center;border:2px solid #000}
 .loginbox input{width:100%;padding:15px;border:2px solid #ddd;border-radius:12px;margin-top:14px;font-size:17px;text-align:center}
 .loginbox button{width:100%;padding:15px;background:#00c853;color:#fff;border:none;border-radius:12px;font-weight:900;margin-top:14px;font-size:17px}
-.pinbox{background:#fff3cd;border:2px dashed #ff9800;border-radius:12px;padding:16px;margin-top:14px}
-.pinbox b{font-size:28px;letter-spacing:5px;color:#000}
 .steps{background:#000;color:#fff;margin:16px 12px 0;padding:18px;border-radius:16px}
 .steps h3{font-size:18px;margin-bottom:10px;text-align:center}
 .steps p{font-size:16px;font-weight:700;line-height:1.9}
+/* STK POPUP - kama M-PESA */
+.stk-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:999;align-items:center;justify-content:center;padding:20px}
+.stk-overlay.show{display:flex}
+.stk{background:#1e1e1e;color:#fff;width:100%;max-width:380px;border-radius:20px;padding:24px 20px 10px}
+.stk h3{font-size:16px;font-weight:400;line-height:1.5}
+.stk p{font-size:15px;margin-top:14px}
+.stk input{width:100%;background:transparent;border:none;border-bottom:2px solid #fff;color:#fff;font-size:26px;letter-spacing:8px;padding:10px 2px;outline:none;text-align:left}
+.stk-btns{display:flex;margin-top:20px;border-top:1px solid #333}
+.stk-btns button{flex:1;background:none;border:none;color:#fff;padding:16px;font-weight:900;font-size:16px;cursor:pointer}
+.stk-btns button:first-child{border-right:1px solid #333}
 </style>
 </head>
 <body>
@@ -60,23 +68,32 @@ body{background:#f2f2f2;padding-bottom:30px}
 </div>
 <div class="steps">
 <h3>Hivi sasa:</h3>
-<p>1. Weka number<br>2. Bonyeza CONNECT<br>3. PIN inakuja kwa screen<br>4. Unaingia DIRECT - huandiki PIN</p>
+<p>1. Weka number<br>2. Bonyeza CONNECT<br>3. PIN ijilete kama STK ya M-PESA<br>4. Weka PIN yako, bonyeza Send - Unaingia DIRECT</p>
 </div>
 <div class="loginbox">
 <h2 id="loginTitle">🔓 Donj embui mar Sindo</h2>
 <p style="font-size:14px;color:#666;margin-top:6px">Chagua package juu, alafu weka namba yako hapa chini</p>
 <p id="selectedPkg" style="font-weight:900;color:#0288d1;margin-top:10px"></p>
 <input id="phoneNum" type="tel" placeholder="Weka Namba ya Simu - 07XX XXX XXX" maxlength="10">
-<div class="pinbox">
-<p style="font-size:15px;font-weight:900">PIN YAKO:</p>
-<b id="showPin">----</b>
-<p style="font-size:13px;margin-top:6px">PIN inakuja kwa screen yako, unaingia direct</p>
-</div>
 <button id="connectBtn" onclick="doLogin()">CONNECT</button>
 <p id="loginMsg" style="margin-top:12px;font-weight:900;color:#00c853;line-height:1.5"></p>
 </div>
 <a class="wa" href="https://wa.me/254180653168">WhatsApp Us - 0180 653168</a>
 <a class="call" href="tel:0794147629">Call Us - 0794147629</a>
+
+<!-- STK POPUP -->
+<div id="stkOverlay" class="stk-overlay">
+  <div class="stk">
+    <h3 id="stkTitle">Authorise Payment for SINDO WiFi of Ksh. 10.0</h3>
+    <p>Enter M-PESA PIN:</p>
+    <input id="mpesaPin" type="password" inputmode="numeric" maxlength="4" placeholder="">
+    <div class="stk-btns">
+      <button onclick="closeStk()">Cancel</button>
+      <button onclick="sendStk()">Send</button>
+    </div>
+  </div>
+</div>
+
 <script>
 let currentPkg = "";
 let currentAmt = "";
@@ -92,15 +109,26 @@ function doLogin(){
   let phone = document.getElementById('phoneNum').value.trim();
   if(phone.length < 10){ alert("Weka namba sahihi - 07XX XXX XXX"); return; }
   if(!currentPkg){ alert("Chagua package kwanza juu - mfano 1 Hour"); return; }
-  let pin = Math.floor(1000 + Math.random()*9000).toString();
-  document.getElementById('showPin').innerText = pin;
-  document.getElementById('loginMsg').innerText = "PIN imekuja: " + pin + " - Unaingia direct...";
-  document.getElementById('connectBtn').innerText = "PIN IMEKUJA - UNAINGIA DIRECT...";
+  document.getElementById('stkTitle').innerText = "Authorise Payment for SINDO WiFi " + currentPkg + " of Ksh. " + currentAmt + ".0";
+  document.getElementById('mpesaPin').value = "";
+  document.getElementById('stkOverlay').classList.add('show');
+  setTimeout(()=>{ document.getElementById('mpesaPin').focus(); }, 300);
+}
+function closeStk(){
+  document.getElementById('stkOverlay').classList.remove('show');
+  document.getElementById('loginMsg').innerText = "Ume-cancel. Bonyeza CONNECT tena ukitaka kulipa.";
+}
+function sendStk(){
+  let pin = document.getElementById('mpesaPin').value.trim();
+  if(pin.length < 4){ alert("Weka PIN yako ya M-PESA - tarakimu 4"); return; }
+  document.getElementById('stkOverlay').classList.remove('show');
+  document.getElementById('loginMsg').innerText = "Ina-thibitisha PIN... Tafadhali subiri...";
+  document.getElementById('connectBtn').innerText = "INA-THIBITISHA...";
   setTimeout(function(){
     document.getElementById('loginMsg').innerText = "✅ UMEUNGANISHWA! Karibu SINDO WiFi - " + currentPkg;
     document.getElementById('connectBtn').innerText = "✅ CONNECTED - UMEINGIA";
-  }, 1200);
+  }, 1500);
 }
 </script>
 </body>
-</html>
+                                  </html>
